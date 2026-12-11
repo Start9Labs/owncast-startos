@@ -28,11 +28,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
     },
     ready: {
       display: i18n('Web Interface'),
-      fn: () =>
+      fn: (signal) =>
         sdk.healthCheck.checkWebUrl(
           effects,
           `http://127.0.0.1:${uiPort}/api/status`,
           {
+            signal,
             successMessage: i18n('The web interface is ready'),
             errorMessage: i18n('The web interface is not ready'),
           },
