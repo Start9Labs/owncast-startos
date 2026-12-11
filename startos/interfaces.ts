@@ -45,6 +45,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
   // the box reaches the RTMPS port, where StartOS terminates TLS.
   const rtmpOrigin = await host.bindPort(rtmpPort, {
     protocol: null,
+    transport: 'tcp',
     preferredExternalPort: rtmpPort,
     secure: null,
     addSsl: { preferredExternalPort: rtmpsPort, alpn: null },
